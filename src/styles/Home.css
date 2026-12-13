@@ -1,3 +1,37 @@
+/* =========================================
+   GOOGLE FONT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+
+:root {
+    --primary: #A9572B;
+    --primary-dark: #874321;
+    --primary-light: #C77A4D;
+
+    --background: #F8F6F3;
+    --surface: #FFFFFF;
+    --sidebar: #FAF8F5;
+
+    --text: #292521;
+    --text-light: #716A63;
+    --muted: #A69D94;
+
+    --border: #EAE4DD;
+    --soft-orange: #F4EAE2;
+
+    --shadow: 0 12px 35px rgba(45, 35, 25, 0.06);
+}
+
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
     margin: 0;
@@ -5,15 +39,25 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f4f4;
-    color: #000;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
 }
 
 button,
-textarea {
+textarea,
+input {
     font-family: inherit;
+}
+
+button {
+    outline: none;
 }
 
 .app {
@@ -21,28 +65,45 @@ textarea {
     padding-top: 1px;
 }
 
-/* HEADER */
+
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
     max-width: 976px;
     width: 90%;
     height: 200px;
-    margin: auto;
+    margin: -20px auto;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+
+/* LOGO */
+
 .logo {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+
     text-decoration: none;
-    color: #7860ed;
+    color: var(--primary);
+
+    font-family: 'Inter', sans-serif;
     font-weight: 800;
     font-style: italic;
+
     line-height: 0.76;
     letter-spacing: -2px;
+
+    transition: opacity 0.2s ease;
+}
+
+.logo:hover {
+    opacity: 0.8;
 }
 
 .logo-top {
@@ -53,6 +114,9 @@ textarea {
     font-size: 35px;
 }
 
+
+/* NAVIGATION */
+
 .navigation {
     display: flex;
     align-items: center;
@@ -60,75 +124,110 @@ textarea {
 }
 
 .navigation a {
-    color: #555;
+    color: var(--text-light);
     text-decoration: none;
-    font-size: 14px;
+
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15px;
+
     white-space: nowrap;
-    transition: color 0.2s;
+
+    transition: color 0.25s ease;
 }
 
 .navigation a:hover {
-    color: #7860ed;
+    color: var(--primary);
 }
 
 .navigation .login-link {
-    color: #7860ed;
-    font-weight: 600;
+    color: var(--primary);
+    font-weight: 700;
 }
 
-/* MAIN WORKSPACE */
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
 
 .workspace {
     max-width: 960px;
     width: 90%;
     height: 439px;
-    margin: 41px auto 0;
+
+    margin: 0 auto ;
+
     display: flex;
-    background: #fff;
-    box-shadow: 0 17px 28px rgba(0, 0, 0, 0.09);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
 }
 
-/* SIDEBAR */
+
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .sidebar {
     width: 76px;
     min-width: 76px;
     height: 100%;
-    background: #fafafa;
+
+    background: var(--sidebar);
+    border-right: 1px solid #F0EBE5;
+
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+
+/* MENU BUTTON */
+
 .menu-button {
     width: 100%;
     height: 76px;
+
     border: none;
     background: transparent;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 5px;
+
     cursor: pointer;
 }
 
 .menu-button span {
     width: 27px;
-    height: 5px;
-    background: #7860ed;
+    height: 4px;
+
+    background: var(--primary);
+    border-radius: 2px;
 }
+
+
+/* SIDEBAR BUTTONS */
 
 .sidebar-button {
     width: 100%;
     height: 76px;
+
     border: none;
     background: transparent;
-    color: #888;
+
+    color: #8F877F;
+
     cursor: pointer;
+
     display: grid;
     place-items: center;
-    transition: background 0.2s;
+
+    transition: all 0.25s ease;
 }
 
 .sidebar-button svg {
@@ -138,98 +237,171 @@ textarea {
 
 .sidebar-button:hover,
 .sidebar-button.selected {
-    background: #f5f5f5;
+    background: var(--soft-orange);
+    color: var(--primary);
 }
 
-/* CONTENT */
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .content {
     flex: 1;
     min-width: 0;
+
     position: relative;
+
     padding: 27px 40px 35px 52px;
 }
+
+
+/* HEADING */
 
 .content h1 {
     font-size: 48px;
     font-weight: 700;
+
+    color: var(--text);
+
+    letter-spacing: -2px;
     line-height: 1.2;
+
     margin-bottom: 31px;
 }
+
+
+/* TEXT AREA */
 
 .text-area {
     width: 100%;
     height: 230px;
+
     border: none;
     outline: none;
     resize: none;
+
     background: transparent;
-    color: #333;
-    font-size: 21px;
-    font-weight: 300;
-    line-height: 1.5;
+
+    color: #39332E;
+
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    letter-spacing: -0.2px;
 }
 
 .text-area::placeholder {
-    color: #aaa;
+    color: #B6AEA5;
     opacity: 1;
 }
 
-/* SAVE BUTTON */
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
 
 .save-button {
     position: absolute;
+
     right: 40px;
     bottom: 50px;
+
     width: 230px;
     height: 61px;
-    background: white;
-    border: 2px solid #c9c9c9;
-    color: #7860ed;
-    font-size: 23px;
-    font-weight: 800;
-    font-style: italic;
+
+    background: var(--primary);
+    border: 1px solid var(--primary);
+
+    color: #FFFFFF;
+
+    font-size: 18px;
+    font-weight: 700;
+    font-style: normal;
+
+    letter-spacing: 0.4px;
+
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: all 0.25s ease;
 }
 
 .save-button:hover:not(:disabled) {
-    background: #7860ed;
-    border-color: #7860ed;
-    color: white;
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(169, 87, 43, 0.18);
+}
+
+.save-button:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .save-button:disabled {
-    color: #c9c9c9;
+    background: #F1EDE8;
+    border-color: #E6DED5;
+
+    color: #B7AEA5;
+
     cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
 }
 
-/* FILE CONTENT */
+
+/* =========================================
+   FILE CONTENT
+========================================= */
 
 .file-content {
     font-size: 15px;
-    color: #777;
+    color: var(--text-light);
 }
 
 .browse-files {
-    background: #7860ed;
-    color: white;
+    background: var(--primary);
+    color: #FFFFFF;
+
     border: none;
+    border-radius: 2px;
+
     padding: 12px 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+
     cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.browse-files:hover {
+    background: var(--primary-dark);
 }
 
 .file-name {
     margin-top: 15px;
+    color: var(--text);
 }
 
-/* FOOTER */
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .footer {
     text-align: center;
+
     margin: 33px auto 25px;
-    color: #999;
+
+    color: #938A81;
+
     font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.15px;
 }
 
 .made-by {
@@ -237,41 +409,86 @@ textarea {
 }
 
 .made-by span {
-    color: #e44b56;
+    color: var(--primary);
+
     font-size: 17px;
     margin-left: 3px;
 }
+
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
 
 .social-links {
     display: flex;
     justify-content: center;
     align-items: center;
+
     gap: 45px;
+
     margin-top: 48px;
 }
 
 .social-links a {
     width: 30px;
     height: 30px;
-    background: #999;
-    color: white;
+
+    background: #A69D94;
+    color: #FFFFFF;
+
     text-decoration: none;
+
     display: grid;
     place-items: center;
+
     font-size: 22px;
     font-weight: bold;
+
     border-radius: 3px;
+
+    transition: all 0.25s ease;
 }
 
-/* RESPONSIVE */
+.social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+    background: #EBD3C1;
+    color: #492817;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
 
 @media (max-width: 900px) {
+
     .navigation {
         gap: 20px;
     }
+
+    .content {
+        padding-left: 35px;
+    }
+
 }
 
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
 @media (max-width: 650px) {
+
     .header {
         height: 130px;
     }
@@ -292,6 +509,7 @@ textarea {
     .workspace {
         width: 94%;
         height: 430px;
+
         margin-top: 25px;
     }
 
@@ -306,17 +524,51 @@ textarea {
 
     .content h1 {
         font-size: 38px;
+        letter-spacing: -1.3px;
     }
 
     .text-area {
         font-size: 17px;
+        line-height: 1.6;
     }
 
     .save-button {
         width: 150px;
         height: 52px;
+
         right: 18px;
         bottom: 30px;
-        font-size: 19px;
+
+        font-size: 16px;
     }
+
+    .social-links {
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .logo-top {
+        font-size: 21px;
+    }
+
+    .logo-bottom {
+        font-size: 30px;
+    }
+
+    .content h1 {
+        font-size: 32px;
+    }
+
+    .save-button {
+        width: 135px;
+    }
+
 }
