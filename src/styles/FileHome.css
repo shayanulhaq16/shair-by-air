@@ -1,0 +1,106 @@
+
+/* =========================================
+   FILE DROP AREA
+========================================= */
+
+.file-drop-area {
+    width: 100%;
+    height: 220px;
+
+    border: 2px dashed var(--border);
+    background: var(--sidebar);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.file-drop-area:hover {
+    border-color: var(--primary);
+    background: var(--soft-orange);
+}
+
+.file-drop-area svg {
+    width: 38px;
+    height: 38px;
+
+    color: var(--primary);
+}
+
+.file-drop-area p {
+    font-size: 16px;
+    font-weight: 600;
+
+    color: var(--text);
+}
+
+.file-drop-area span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* BROWSE BUTTON */
+
+.file-drop-area .browse-files {
+    background: var(--primary);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 2px;
+
+    padding: 12px 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.file-drop-area:hover .browse-files {
+    background: var(--primary-dark);
+}
+
+
+/* SAVE BUTTON DISABLED */
+
+.save-button:disabled {
+    background: #F1EDE8;
+    border-color: #E6DED5;
+
+    color: #B7AEA5;
+
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .file-drop-area {
+        height: 200px;
+        gap: 10px;
+    }
+
+    .file-drop-area p {
+        font-size: 14px;
+    }
+
+    .file-drop-area svg {
+        width: 32px;
+        height: 32px;
+    }
+
+}

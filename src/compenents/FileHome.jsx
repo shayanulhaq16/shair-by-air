@@ -1,5 +1,7 @@
+
 import { Link } from "react-router";
 import "../styles/Home.css";
+import "../styles/FileHome.css";
 
 function FileHome() {
     return (
@@ -43,22 +45,41 @@ function FileHome() {
 
                     <div className="file-content">
 
-                        <input
-                            type="file"
-                            multiple
-                            hidden
-                        />
+                        <label htmlFor="file-upload" className="file-drop-area">
 
-                        <button className="browse-files">
-                            Browse Files
-                        </button>
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M12 16V4" />
+                                <path d="M7 9l5-5 5 5" />
+                                <path d="M4 16v4h16v-4" />
+                            </svg>
 
-                        <div className="file-name">
-                        </div>
+                            <p>Drag & Drop your files here</p>
+
+                            <span>or</span>
+
+                            <span className="browse-files">
+                                Browse Files
+                            </span>
+
+                            <input
+                                type="file"
+                                id="file-upload"
+                                multiple
+                                hidden
+                            />
+
+                        </label>
 
                     </div>
 
-                    <button className="save-button">
+                    <button className="save-button" disabled>
                         Save
                     </button>
 
