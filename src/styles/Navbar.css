@@ -97,6 +97,11 @@
    NAVBAR RESPONSIVE - MOBILE
 ========================================= */
 
+
+/* =========================================
+   NAVBAR RESPONSIVE - MOBILE
+========================================= */
+
 @media (max-width: 650px) {
     .header {
         height: 130px;
@@ -107,14 +112,34 @@
     }
 
     .navigation a {
-        display: none;
-    }
-
-    .navigation .login-link {
         display: block;
-        font-size: 12px;
+        font-size: 11px;
     }
 }
+
+
+/* =========================================
+   NAVBAR RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .logo-top {
+        font-size: 21px;
+    }
+
+    .logo-bottom {
+        font-size: 30px;
+    }
+
+    .navigation {
+        gap: 8px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+}
+
 
 
 /* =========================================
