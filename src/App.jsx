@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./layout/Layout";
 import Home from "./home/Home"
 import HowItWorks from "./compenents/HowItWorks"
+import Feedback from "./compenents/Feedback";
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/howitworks" element={<HowItWorks />} />
+          <Route path="/feedback" element={<Feedback />} />
         </Route>
 
       </Routes>

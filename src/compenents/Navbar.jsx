@@ -12,7 +12,7 @@ const Navbar = () => {
 
                 <nav className="navigation">
                     <Link to={"../howitworks"}>How it works</Link>
-                    <Link >Feedback</Link>
+                    <Link to={"../feedback"}>Feedback</Link>
                 </nav>
             </header>
         </>
