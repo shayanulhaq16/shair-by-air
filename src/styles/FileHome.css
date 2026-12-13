@@ -69,18 +69,7 @@
 }
 
 
-/* SAVE BUTTON DISABLED */
 
-.save-button:disabled {
-    background: #F1EDE8;
-    border-color: #E6DED5;
-
-    color: #B7AEA5;
-
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-}
 
 
 /* =========================================
@@ -103,4 +92,38 @@
         height: 32px;
     }
 
+}
+
+
+/* SAVE BUTTON FIX */
+
+.content .save-button {
+    position: absolute;
+
+    right: 40px;
+    bottom: 50px;
+
+    width: 230px;
+    height: 61px;
+
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .content .save-button {
+        right: 18px;
+        bottom: 30px;
+
+        width: 150px;
+        height: 52px;
+    }
 }

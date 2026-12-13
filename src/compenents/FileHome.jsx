@@ -79,7 +79,7 @@ function FileHome() {
 
                     </div>
 
-                    <button className="save-button" disabled>
+                    <button className="save-button">
                         Save
                     </button>
 
