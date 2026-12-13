@@ -4,6 +4,7 @@ import Layout from "./layout/Layout";
 import Home from "./home/Home"
 import HowItWorks from "./compenents/HowItWorks"
 import Feedback from "./compenents/Feedback";
+import FileHome from "./compenents/FileHome";
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/howitworks" element={<HowItWorks />} />
           <Route path="/feedback" element={<Feedback />} />
+          <Route path="/file" element={<FileHome />} />
         </Route>
 
       </Routes>

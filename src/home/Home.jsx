@@ -1,4 +1,4 @@
-
+import { Link } from "react-router";
 import "../styles/Home.css";
 
 function Home() {
@@ -12,13 +12,13 @@ function Home() {
                 {/* Sidebar */}
                 <aside className="sidebar">
 
-                    <button className="menu-button" aria-label="Menu">
+                    <Link to={"/"} className="menu-button" aria-label="Menu">
                         <span></span>
                         <span></span>
                         <span></span>
-                    </button>
+                    </Link>
 
-                    <button
+                    <Link to={"../file"}
                         className="sidebar-button selected"
                         aria-label="Text sharing"
                     >
@@ -32,7 +32,7 @@ function Home() {
                             <path d="M2 8V35H23"
                                 stroke="currentColor" strokeWidth="1.3" />
                         </svg>
-                    </button>
+                    </Link>
 
                 </aside>
 
