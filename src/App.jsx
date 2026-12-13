@@ -1,17 +1,24 @@
+import { BrowserRouter, Routes, Route } from "react-router";
+
+import Layout from "./layout/Layout";
 import Home from "./home/Home"
-import Navbar from "./compenents/Navbar"
-import Footer from "./compenents/Footer"
 import HowItWorks from "./compenents/HowItWorks"
 
 function App() {
 
   return (
-    <>
-      <Navbar />
-      <Home />
-      {/* <HowItWorks/> */}
-      <Footer />
-    </>
+
+
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/howitworks" element={<HowItWorks />} />
+        </Route>
+
+      </Routes>
+    </BrowserRouter>
+
   )
 }
 
