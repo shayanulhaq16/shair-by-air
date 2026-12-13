@@ -6,7 +6,7 @@ const Navbar = () => {
             {/* Header */}
             <header className="header">
                 <Link to={"/"} className="logo">
-                    <span className="logo-top" >Shair</span>
+                    <span className="logo-top" >Share</span>
                     <span className="logo-bottom">FromHere</span>
                 </Link>
 
