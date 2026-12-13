@@ -11,16 +11,14 @@ const Navbar = () => {
 
                 <nav className="navigation">
                     <a href="#">How it works</a>
-                    <a href="#">Download</a>
-                    <a href="#">Upgrade</a>
                     <a href="#">Feedback</a>
-                    <a href="#" className="login-link">
-                        Login / Register
-                    </a>
                 </nav>
             </header>
         </>
     )
 }
 
-export default Navbar
+export default Navbar;
+
+
+// is me mobile ke liye navbar ko hata ker logo lagay ga
