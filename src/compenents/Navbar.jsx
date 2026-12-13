@@ -22,4 +22,4 @@ const Navbar = () => {
 export default Navbar;
 
 
-// is me mobile ke liye navbar ko hata ker logo lagay ga
+// is me mobile ke liye navbar ko hata ker logo lagay ga (abhi sahi ha jab or links lagaye tab)

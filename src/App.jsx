@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 
 import Layout from "./layout/Layout";
-import Home from "./home/Home"
+import Home from "./compenents/Home"
 import HowItWorks from "./compenents/HowItWorks"
 import Feedback from "./compenents/Feedback";
 import FileHome from "./compenents/FileHome";
