@@ -61,7 +61,6 @@ button {
 }
 
 .app {
-    min-height: 100vh;
     padding-top: 1px;
 }
 
@@ -309,74 +308,6 @@ button {
 
 
 /* =========================================
-   FOOTER
-========================================= */
-
-.footer {
-    text-align: center;
-
-    margin: 33px auto 25px;
-
-    color: #938A81;
-
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.15px;
-}
-
-.made-by {
-    margin-top: 9px;
-}
-
-.made-by span {
-    color: var(--primary);
-
-    font-size: 17px;
-    margin-left: 3px;
-}
-
-
-/* =========================================
-   SOCIAL LINKS
-========================================= */
-
-.social-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 45px;
-
-    margin-top: 48px;
-}
-
-.social-links a {
-    width: 30px;
-    height: 30px;
-
-    background: #A69D94;
-    color: #FFFFFF;
-
-    text-decoration: none;
-
-    display: grid;
-    place-items: center;
-
-    font-size: 22px;
-    font-weight: bold;
-
-    border-radius: 3px;
-
-    transition: all 0.25s ease;
-}
-
-.social-links a:hover {
-    background: var(--primary);
-    transform: translateY(-3px);
-}
-
-
-/* =========================================
    TEXT SELECTION
 ========================================= */
 
@@ -387,7 +318,7 @@ button {
 
 
 /* =========================================
-   RESPONSIVE - TABLET
+   HOME RESPONSIVE - TABLET
 ========================================= */
 
 @media (max-width: 900px) {
@@ -398,7 +329,7 @@ button {
 
 
 /* =========================================
-   RESPONSIVE - MOBILE
+   HOME RESPONSIVE - MOBILE
 ========================================= */
 
 @media (max-width: 650px) {
@@ -437,15 +368,11 @@ button {
 
         font-size: 16px;
     }
-
-    .social-links {
-        gap: 30px;
-    }
 }
 
 
 /* =========================================
-   SMALL MOBILE
+   HOME RESPONSIVE - SMALL MOBILE
 ========================================= */
 
 @media (max-width: 380px) {
