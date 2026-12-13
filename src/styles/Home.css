@@ -67,86 +67,6 @@ button {
 
 
 /* =========================================
-   HEADER
-========================================= */
-
-.header {
-    max-width: 976px;
-    width: 90%;
-    height: 200px;
-    margin: -20px auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-
-/* LOGO */
-
-.logo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-
-    text-decoration: none;
-    color: var(--primary);
-
-    font-family: 'Inter', sans-serif;
-    font-weight: 800;
-    font-style: italic;
-
-    line-height: 0.76;
-    letter-spacing: -2px;
-
-    transition: opacity 0.2s ease;
-}
-
-.logo:hover {
-    opacity: 0.8;
-}
-
-.logo-top {
-    font-size: 25px;
-}
-
-.logo-bottom {
-    font-size: 35px;
-}
-
-
-/* NAVIGATION */
-
-.navigation {
-    display: flex;
-    align-items: center;
-    gap: 60px;
-}
-
-.navigation a {
-    color: var(--text-light);
-    text-decoration: none;
-
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.15px;
-
-    white-space: nowrap;
-
-    transition: color 0.25s ease;
-}
-
-.navigation a:hover {
-    color: var(--primary);
-}
-
-.navigation .login-link {
-    color: var(--primary);
-    font-weight: 700;
-}
-
-
-/* =========================================
    MAIN WORKSPACE
 ========================================= */
 
@@ -155,7 +75,7 @@ button {
     width: 90%;
     height: 439px;
 
-    margin: 0 auto ;
+    margin: 0 auto;
 
     display: flex;
 
@@ -471,15 +391,9 @@ button {
 ========================================= */
 
 @media (max-width: 900px) {
-
-    .navigation {
-        gap: 20px;
-    }
-
     .content {
         padding-left: 35px;
     }
-
 }
 
 
@@ -488,24 +402,6 @@ button {
 ========================================= */
 
 @media (max-width: 650px) {
-
-    .header {
-        height: 130px;
-    }
-
-    .navigation {
-        gap: 12px;
-    }
-
-    .navigation a {
-        display: none;
-    }
-
-    .navigation .login-link {
-        display: block;
-        font-size: 12px;
-    }
-
     .workspace {
         width: 94%;
         height: 430px;
@@ -545,7 +441,6 @@ button {
     .social-links {
         gap: 30px;
     }
-
 }
 
 
@@ -554,15 +449,6 @@ button {
 ========================================= */
 
 @media (max-width: 380px) {
-
-    .logo-top {
-        font-size: 21px;
-    }
-
-    .logo-bottom {
-        font-size: 30px;
-    }
-
     .content h1 {
         font-size: 32px;
     }
@@ -570,5 +456,4 @@ button {
     .save-button {
         width: 135px;
     }
-
 }
