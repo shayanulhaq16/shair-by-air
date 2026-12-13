@@ -34,16 +34,6 @@ function Home() {
                         </svg>
                     </button>
 
-                    <button
-                        className="sidebar-button"
-                        aria-label="File sharing"
-                    >
-                        <svg viewBox="0 0 32 32" fill="none">
-                            <path d="M4 8H13L16 12H28V25H4V8Z"
-                                stroke="currentColor" strokeWidth="1.5" />
-                        </svg>
-                    </button>
-
                 </aside>
 
                 {/* Content */}
