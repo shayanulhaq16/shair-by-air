@@ -86,82 +86,6 @@ button {
 
 
 /* =========================================
-   SIDEBAR
-========================================= */
-
-.sidebar {
-    width: 76px;
-    min-width: 76px;
-    height: 100%;
-
-    background: var(--sidebar);
-    border-right: 1px solid #F0EBE5;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-
-/* MENU BUTTON */
-
-.menu-button {
-    width: 100%;
-    height: 76px;
-
-    border: none;
-    background: transparent;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-
-    cursor: pointer;
-}
-
-.menu-button span {
-    width: 27px;
-    height: 4px;
-
-    background: var(--primary);
-    border-radius: 2px;
-}
-
-
-/* SIDEBAR BUTTONS */
-
-.sidebar-button {
-    width: 100%;
-    height: 76px;
-
-    border: none;
-    background: transparent;
-
-    color: #8F877F;
-
-    cursor: pointer;
-
-    display: grid;
-    place-items: center;
-
-    transition: all 0.25s ease;
-}
-
-.sidebar-button svg {
-    width: 30px;
-    height: 34px;
-}
-
-.sidebar-button:hover,
-.sidebar-button.selected {
-    background: var(--soft-orange);
-    color: var(--primary);
-}
-
-
-/* =========================================
    MAIN CONTENT
 ========================================= */
 
@@ -340,11 +264,6 @@ button {
         margin-top: 25px;
     }
 
-    .sidebar {
-        width: 55px;
-        min-width: 55px;
-    }
-
     .content {
         padding: 25px 18px;
     }
@@ -385,6 +304,7 @@ button {
     }
 }
 
+
 /* =========================================
    CLEAR BUTTON
 ========================================= */
@@ -424,7 +344,7 @@ button {
 }
 
 
-/* MOBILE */
+/* MOBILE CLEAR BUTTON */
 
 @media (max-width: 650px) {
     .content .clear-button {
