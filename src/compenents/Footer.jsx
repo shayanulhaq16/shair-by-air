@@ -5,7 +5,7 @@ const Footer = () => {
         <>
             {/* Footer */}
             <footer className="footer">
-                <p>© 2026 ShairFromHere.com</p>
+                <p>© 2026 ShareByAir.com</p>
 
                 <p className="made-by">
                     Made by <a href="https://github.com/shayanulhaq16" target="_blank">Shayan Ul Haq</a> <span>♥</span>

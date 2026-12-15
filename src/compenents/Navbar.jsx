@@ -7,7 +7,7 @@ const Navbar = () => {
             <header className="header">
                 <Link to={"/"} className="logo">
                     <span className="logo-top" >Share</span>
-                    <span className="logo-bottom">FromHere</span>
+                    <span className="logo-bottom">ByAir</span>
                 </Link>
 
                 <nav className="navigation">

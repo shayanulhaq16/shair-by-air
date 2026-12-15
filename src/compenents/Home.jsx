@@ -122,6 +122,7 @@ function Home() {
 
 export default Home;
 
-
+// copy ka kaam kerna ha after saved
+// clear per function lagay ga or delete supabase
 // side bar ko bhi alg alg karna ha
 // 30 min ka timer bhi lagana ha
