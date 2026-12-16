@@ -14,6 +14,7 @@ function Home() {
     const [saveBtnLoading, setSaveBtnLoading] = useState(false);
 
     const [copyBtnShower, setCopyBtnShower] = useState(false);
+    const [copyBtnText, setCopyBtnText] = useState("Copy")
 
     const [textId, setTextId] = useState(undefined);
 
@@ -80,10 +81,19 @@ function Home() {
                 `${error?.message || error} <br/><br/>- ShareByAir`,
                 'Okay',
             );
-        }finally {
+        } finally {
 
             setSaveBtnLoading(false)
         }
+    }
+
+    const copyText = async () => {
+
+        setCopyBtnText("Copied")
+
+        await navigator.clipboard.writeText(text);
+
+        setTimeout(() => { setCopyBtnText("Copy") }, 3000);
     }
 
     useEffect(() => {
@@ -91,36 +101,7 @@ function Home() {
             setTextOnTextArea();
         }
     }, [textId]);
-    // const copyText = async () => {
 
-    //     try {
-
-    //         const { data, error } = await supabase
-    //             .from('texts')
-    //             .select()
-    //             .eq("id", textId)
-
-    //         if (error) {
-    //             Report.failure(
-    //                 'Error',
-    //                 `${error?.message} <br/><br/>- ShareByAir`,
-    //                 'Okay',
-    //             );
-    //             return;
-    //             // returen ke bawajood finally chalta ha
-    //         } else {
-    //             await navigator.clipboard.writeText(text);
-    //             console.log("Text copied!");
-    //         }
-
-    //     } catch (error) {
-    //         Report.failure(
-    //             'Error',
-    //             `${error?.message || error} <br/><br/>- ShareByAir`,
-    //             'Okay',
-    //         );
-    //     }
-    // }
 
     return (
         <div className="app">
@@ -158,9 +139,13 @@ function Home() {
                         ?
                         <button
                             className="copy-button"
-                        // onClick={e => setText("")}
+                            onClick={copyText}
+                            style={{
+                                backgroundColor: copyBtnText === "Copied" && "#FFFFFF",
+                                color: copyBtnText === "Copied" && "#A9572B"
+                            }}
                         >
-                            Copy
+                            {copyBtnText}
                         </button>
                         :
                         <button

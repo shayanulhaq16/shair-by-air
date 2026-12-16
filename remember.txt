@@ -2,3 +2,4 @@
 2) I Set save btn text and disabling on save loading.
 3) I added copy btn UI
 4) setTextOnTextArea kiya ha
+5) added func for copy
