@@ -4,7 +4,7 @@ import Sidebar from "./Sidebar";
 // HTML support enable
 Report.init({ plainText: false, });
 import "../styles/Home.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Home() {
 
@@ -15,42 +15,112 @@ function Home() {
 
     const [copyBtnShower, setCopyBtnShower] = useState(false);
 
+    const [textId, setTextId] = useState(undefined);
+
     const insertText = async () => {
 
         setSaveBtnLoading(true)
 
         try {
 
-            const { error } = await supabase
+            const { data, error } = await supabase
                 .from('texts')
                 .insert({ text: text })
+                .select("id")
+                .single();
 
             if (error) {
                 Report.failure(
                     'Error',
-                    `${error?.message} <br/><br/>- ShareFromHere`,
+                    `${error?.message} <br/><br/>- ShareByAir`,
                     'Okay',
                 );
                 return;
                 // returen ke bawajood finally chalta ha
             }
 
-            setCopyBtnShower(true);
+            setTextId(data.id); // jo bheja usi text ki Id store kara raha hu
 
+            setCopyBtnShower(true);
 
         } catch (error) {
             Report.failure(
                 'Error',
-                `${error?.message || error} <br/><br/>- ShareFromHere`,
+                `${error?.message || error} <br/><br/>- ShareByAir`,
                 'Okay',
             );
-        } finally {
-
-            setSaveBtnLoading(false)
         }
 
 
     }
+
+    const setTextOnTextArea = async () => {
+        try {
+
+            const { data, error } = await supabase
+                .from('texts')
+                .select()
+                .eq("id", textId)
+
+            if (error) {
+                Report.failure(
+                    'Error',
+                    `${error?.message} <br/><br/>- ShareByAir`,
+                    'Okay',
+                );
+                return;
+                // returen ke bawajood finally chalta ha
+            } else {
+                setText(data[0].text)
+            }
+
+        } catch (error) {
+            Report.failure(
+                'Error',
+                `${error?.message || error} <br/><br/>- ShareByAir`,
+                'Okay',
+            );
+        }finally {
+
+            setSaveBtnLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        if (textId) {
+            setTextOnTextArea();
+        }
+    }, [textId]);
+    // const copyText = async () => {
+
+    //     try {
+
+    //         const { data, error } = await supabase
+    //             .from('texts')
+    //             .select()
+    //             .eq("id", textId)
+
+    //         if (error) {
+    //             Report.failure(
+    //                 'Error',
+    //                 `${error?.message} <br/><br/>- ShareByAir`,
+    //                 'Okay',
+    //             );
+    //             return;
+    //             // returen ke bawajood finally chalta ha
+    //         } else {
+    //             await navigator.clipboard.writeText(text);
+    //             console.log("Text copied!");
+    //         }
+
+    //     } catch (error) {
+    //         Report.failure(
+    //             'Error',
+    //             `${error?.message || error} <br/><br/>- ShareByAir`,
+    //             'Okay',
+    //         );
+    //     }
+    // }
 
     return (
         <div className="app">
@@ -88,7 +158,7 @@ function Home() {
                         ?
                         <button
                             className="copy-button"
-                            // onClick={e => setText("")}
+                        // onClick={e => setText("")}
                         >
                             Copy
                         </button>
@@ -114,3 +184,4 @@ export default Home;
 // clear per function lagay ga or delete supabase
 // side bar ko bhi alg alg karna ha
 // 30 min ka timer bhi lagana ha
+// I have to make a clear function
