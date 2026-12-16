@@ -4,4 +4,5 @@
 4) setTextOnTextArea kiya ha
 5) added func to copy
 6)added func to clear
-7)added timer
+7)added timer (setTimeOut()
+8)added funcionality to update
