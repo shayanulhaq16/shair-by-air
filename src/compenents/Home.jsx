@@ -91,10 +91,46 @@ function Home() {
 
         setCopyBtnText("Copied")
 
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(text); // ye JS ka built-in method ha jo copy ker raha ha
 
         setTimeout(() => { setCopyBtnText("Copy") }, 3000);
     }
+
+    const clearText = async () => {
+        try {
+
+            const { error } = await supabase
+                .from('texts')
+                .delete()
+                .eq('id', textId)
+
+            if (error) {
+                Report.failure(
+                    'Error',
+                    `${error?.message} <br/><br/>- ShareByAir`,
+                    'Okay',
+                );
+                return;
+            }
+
+            setCopyBtnShower(false);
+            
+
+        } catch (error) {
+            Report.failure(
+                'Error',
+                `${error?.message || error} <br/><br/>- ShareByAir`,
+                'Okay',
+            );
+        }
+    }
+
+    useEffect(() => {
+        if (!copyBtnShower) {
+            setText("");
+            setTextId(undefined);
+        }
+    }, [copyBtnShower])
 
     useEffect(() => {
         if (textId) {
@@ -129,7 +165,13 @@ function Home() {
                         &&
                         (<button
                             className="clear-button"
-                            onClick={e => setText("")}
+                            onClick={() => {
+                                if (textId) {
+                                    clearText()
+                                } else {
+                                    setText("");
+                                }
+                            }}
                         >
                             Clear
                         </button>)
