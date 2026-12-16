@@ -13,15 +13,6 @@ function Home() {
 
     const insertText = async () => {
 
-        if (!text.trim()) {
-            Report.warning(
-                'Empty Text',
-                '"There is not any text to Share"<br><br>- ShareFromHere',
-                'Okay',
-            );
-            return;
-        }
-
         try {
 
             const { error } = await supabase
@@ -84,6 +75,7 @@ function Home() {
                     <button
                         className="save-button"
                         onClick={() => insertText()}
+                        disabled={text.trim() === ""}
                     >
 
                         Save
