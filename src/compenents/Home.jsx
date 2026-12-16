@@ -11,7 +11,11 @@ function Home() {
 
     const [text, setText] = useState("");
 
+    const [saveBtnLoading, setSaveBtnLoading] = useState(false);
+
     const insertText = async () => {
+
+        setSaveBtnLoading(true)
 
         try {
 
@@ -20,7 +24,6 @@ function Home() {
                 .insert({ text: text })
 
             if (error) {
-
                 Report.failure(
                     'Error',
                     `${error?.message} <br/><br/>- ShareFromHere`,
@@ -35,6 +38,9 @@ function Home() {
                 `${error?.message || error} <br/><br/>- ShareFromHere`,
                 'Okay',
             );
+        }finally{
+
+            setSaveBtnLoading(false)
         }
 
 
@@ -72,14 +78,14 @@ function Home() {
                         </button>)
                     }
 
-                    <button
-                        className="save-button"
-                        onClick={() => insertText()}
-                        disabled={text.trim() === ""}
-                    >
 
-                        Save
-                    </button>
+                        <button
+                            className="save-button"
+                            onClick={() => insertText()}
+                            disabled={text.trim() === "" || saveBtnLoading}
+                        >
+                            {saveBtnLoading ? "Saving..." : "Save"}
+                        </button>
 
                 </section>
             </main>
