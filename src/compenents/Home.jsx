@@ -13,6 +13,8 @@ function Home() {
 
     const [saveBtnLoading, setSaveBtnLoading] = useState(false);
 
+    const [copyBtnShower, setCopyBtnShower] = useState(false);
+
     const insertText = async () => {
 
         setSaveBtnLoading(true)
@@ -29,7 +31,11 @@ function Home() {
                     `${error?.message} <br/><br/>- ShareFromHere`,
                     'Okay',
                 );
+                return;
+                // returen ke bawajood finally chalta ha
             }
+
+            setCopyBtnShower(true);
 
 
         } catch (error) {
@@ -38,7 +44,7 @@ function Home() {
                 `${error?.message || error} <br/><br/>- ShareFromHere`,
                 'Okay',
             );
-        }finally{
+        } finally {
 
             setSaveBtnLoading(false)
         }
@@ -78,14 +84,22 @@ function Home() {
                         </button>)
                     }
 
-
+                    {copyBtnShower
+                        ?
+                        <button
+                            className="copy-button"
+                            // onClick={e => setText("")}
+                        >
+                            Copy
+                        </button>
+                        :
                         <button
                             className="save-button"
                             onClick={() => insertText()}
                             disabled={text.trim() === "" || saveBtnLoading}
                         >
                             {saveBtnLoading ? "Saving..." : "Save"}
-                        </button>
+                        </button>}
 
                 </section>
             </main>
