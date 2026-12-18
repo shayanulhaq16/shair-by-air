@@ -42,7 +42,7 @@ function Home() {
                 // returen ke bawajood finally chalta ha
             }
 
-            const id = data.id; // kia pata baad me id delete ho jaye to safety
+            const id = data.id; // kia pata baad me id delete ho jaye to safety (or sahi se pata kerna ha kay ye q lagaya ha)
 
             timer.current = setTimeout(() => {
                 clearText(id);

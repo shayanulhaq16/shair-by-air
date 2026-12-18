@@ -1,15 +1,20 @@
 import Sidebar from "./Sidebar";
 import "../styles/Home.css";
 import "../styles/FileHome.css";
+import { useState } from "react";
 
 function FileHome() {
+
+    const [file, setFile] = useState(undefined);
+
+
     return (
         <div className="app">
 
             <div className="workspace">
 
                 {/* SIDEBAR */}
-                <Sidebar/>
+                <Sidebar />
 
                 {/* MAIN CONTENT */}
                 <main className="content">
@@ -52,7 +57,7 @@ function FileHome() {
 
                     </div>
 
-                    <button className="save-button">
+                    <button className="save-button" disabled={!file}>
                         Save
                     </button>
 
@@ -60,7 +65,7 @@ function FileHome() {
 
             </div>
 
-        </div>
+        </div >
     );
 }
 

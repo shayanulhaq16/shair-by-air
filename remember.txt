@@ -5,4 +5,18 @@
 5) added func to copy
 6)added func to clear
 7)added timer (setTimeOut()
+
+
+
+
+phele samajhna ha timer kaam kese ker raha ha sara ka sara
 8)added funcionality to update
+
+
+
+Akhir me sara code ko samajhna ha kay app kese kaam ker raha ha or har baat ka pata hona...
+chahiye kay kia q hora ha or q nhi yani baad me bug tu nhi aye gana
+
+
+Learning:
+1)useRef()
