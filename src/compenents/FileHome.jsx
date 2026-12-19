@@ -57,10 +57,6 @@ function FileHome() {
 
                     </div>
 
-                    <button className="save-button" disabled={!file}>
-                        Save
-                    </button>
-
                 </main>
 
             </div>
