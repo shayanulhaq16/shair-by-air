@@ -1,4 +1,6 @@
 import Sidebar from "./Sidebar";
+import { MdDelete } from "react-icons/md";
+import { FaDownload } from "react-icons/fa";
 import "../styles/Home.css";
 import "../styles/FileHome.css";
 import { useState } from "react";
@@ -19,7 +21,21 @@ function FileHome() {
                 {/* MAIN CONTENT */}
                 <main className="content">
 
-                    <h1>File</h1>
+                    <div>
+                        <h1>File</h1>
+
+                        {file && (
+                            <div>
+                                <div className="allDownload">
+                                    <FaDownload /> Download All
+                                </div>
+
+                                <div className="alldelete">
+                                    <MdDelete /> Delete All
+                                </div>
+                            </div>
+                        )}
+                    </div>
 
                     <div className="file-content">
 
